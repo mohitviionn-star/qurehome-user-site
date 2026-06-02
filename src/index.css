@@ -1,0 +1,87 @@
+/* QureHome — Tailwind core.
+   The whole UI is built with Tailwind utility classes in the components.
+   This file only holds what Tailwind utilities cannot express:
+   the @tailwind directives, design tokens (CSS vars used by a few inline
+   styles), the base reset, the paper-grain texture, custom scrollbar,
+   text-selection colour, the JS-driven scroll-reveal, and two content
+   accent classes used inside CMS-managed HTML values. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal: #2F8F8B; --teal-d: #1f6b68; --teal-l: #d9ecec;
+  --amber: #F2B233; --amber-d: #c48a15; --amber-l: #fceec9;
+  --terra: #C7473A; --terra-d: #9c3328;
+  --charcoal: #3E3E3E;
+  --ink: #1a1a1a; --ink-m: #4d4d4d; --ink-l: #8e8a83;
+  --paper: #F6F7F4; --paper-2: #ECEEE8; --cream: #FBFCF8;
+  --rule: rgba(31,26,20,0.12); --rule-soft: rgba(31,26,20,0.06);
+  --fd: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --fb: 'Inter', system-ui, -apple-system, sans-serif;
+  --fm: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* base reset (Tailwind preflight is off to keep the bespoke look).
+   Preflight normally sets these border defaults; without them Tailwind's
+   border-* width/colour utilities would not render (border-style stays none). */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+  border-width: 0; border-style: solid; border-color: var(--rule);
+}
+html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--fb);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+  font-weight: 400;
+  position: relative;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+input, select, textarea { font-family: inherit; }
+::selection { background: var(--amber); color: var(--ink); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: rgba(62,62,62,0.3); border-radius: 4px; }
+
+/* paper-grain overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* hidden rotated chapter edge-labels (kept as markers in markup) */
+.chapter-label { display: none !important; }
+
+/* content accent classes — appear inside CMS-managed HTML values */
+.red { color: var(--terra); font-style: italic; }
+.underline-doodle { position: relative; display: inline-block; }
+.underline-doodle::after {
+  content: '';
+  position: absolute;
+  left: -4px; right: -4px; bottom: -8px;
+  height: 10px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'><path d='M2 6 C 50 1, 100 9, 200 4' stroke='%23C7473A' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+/* scroll reveal — App.jsx IntersectionObserver toggles `.show` */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.rv.show { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: 0.08s; }
+.rv.d2 { transition-delay: 0.16s; }
+.rv.d3 { transition-delay: 0.24s; }
+.rv.d4 { transition-delay: 0.32s; }
